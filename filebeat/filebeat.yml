@@ -1,0 +1,14 @@
+# Filebeat reads JSON lines written by the demo Python application.
+filebeat.inputs:
+  - type: filestream
+    id: demo-app-json-lines
+    enabled: true
+    paths:
+      - /logs/events.jsonl
+    # The default 1024-byte fingerprint delays reading tiny demo files.
+    prospector.scanner.fingerprint.length: 64
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info
