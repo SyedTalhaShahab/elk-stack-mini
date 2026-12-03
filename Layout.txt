@@ -1,0 +1,15 @@
+elk-stack-mini/
+│
+├── compose.yaml
+├── .env
+├── README.md
+│
+├── app/
+│   ├── server.py
+│   └── generate_load.py
+│
+├── filebeat/
+│   └── filebeat.yml
+│
+└── logstash/
+    └── pipeline.conf
